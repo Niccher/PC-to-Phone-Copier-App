@@ -26,6 +26,7 @@ flowchart TD
     end
 
     subgraph StorageEngine["Local Persistence Tier"]
+        RoomDB[("AppDatabase\n(Room 2.6 SQLite Cache)")]
         AuthPrefs["AuthPreferences\n(Jetpack DataStore)"]
         DevicePrefs["DevicePreferences\n(Jetpack DataStore)"]
         SharedPrefs["SharedPreferences\n(Legacy Session Storage)"]
@@ -46,7 +47,7 @@ flowchart TD
     State --> NetworkClient
     Presentation --> Hardware
     Presentation --> StorageEngine
-    NetworkClient -->|HTTP / JSON| RemoteServer["CodeIgniter 4 WebApp\n(Port 9004)"]
+    NetworkClient -->|HTTP / JSON| RemoteServer["CodeIgniter 4 WebApp\n(Caddy Edge Proxy :80 / :443)"]
 ```
 
 ---

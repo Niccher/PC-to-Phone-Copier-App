@@ -11,24 +11,24 @@ sequenceDiagram
     autonumber
     participant App as Android Client
     participant SG as ServiceGenerator / Retrofit
-    participant Server as CI4 WebApp (Port 9004)
+    participant Server as CI4 WebApp (Caddy :80)
 
     Note over App,Server: 1. Handshake & Registration
     App->>SG: execute registerDevice(fingerprint, model)
     SG->>Server: POST /api/v1/device/register
-    Server-->>SG: 200 OK {dev_uuid: "f47a..."}
+    Server-->>SG: 201 Created {success: true, data: {dev_uuid}}
     SG-->>App: Save dev_uuid in DevicePreferences DataStore
 
     Note over App,Server: 2. Session Pairing
     App->>SG: execute pairSession(dev_uuid, code)
     SG->>Server: POST /api/v1/auth/pair
-    Server-->>SG: 200 OK {status: "paired", session_uuid: "e6a2..."}
+    Server-->>SG: 200 OK {success: true, data: {auth_session_uuid}}
     SG-->>App: Save session_uuid in AuthPreferences DataStore
 
     Note over App,Server: 3. Fetching Content (Unified Feed)
     App->>SG: execute getUploadedHistory(session_uuid)
     SG->>Server: POST /api/v1/uploaded
-    Server-->>SG: 200 OK [items: files + text + OCR]
+    Server-->>SG: 200 OK {success: true, data: {items: [...]}}
     SG-->>App: Render Adapter_Uploaded_Files RecyclerView
 ```
 
@@ -44,7 +44,7 @@ Configured in `com.niccher.p2p_copier_app.interfaces.RetrofitInterface`:
 | `POST` | `/api/v1/auth/pair` | `AuthSession.java` | Validate QR or 6-digit numeric pairing code |
 | `POST` | `/api/v1/auth/session-status` | `Fragment_Profile.java` | Check whether current session remains active |
 | `POST` | `/api/v1/uploaded` | `Fragment_History_Files.java` | Single merged response of files + texts |
-| `POST` | `/api/v1/files/upload` | `Adapter_Sel_Files.java` | Multipart binary file upload |
+| `POST` | `/api/v1/files` | `FileViewModel.java` / `ApiV1Interface.java` | Multipart binary file upload (`device_auth`) |
 | `POST` | `/api/v1/files/download` | `Adapter_Uploaded_Files.java` | Download binary payload to device Downloads folder |
 | `POST` | `/api/v1/files/delete` | `Adapter_Uploaded_Files.java` | Soft-delete a file record |
 | `POST` | `/api/v1/texts` | `TextViewModel.java` | Upload typed text, OCR text, or QR scan data |

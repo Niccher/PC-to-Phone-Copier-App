@@ -25,4 +25,4 @@ The application provides an optional biometric gate (`activities/BiometricLockAc
 ## 3. Network Security & Logging Hygiene
 
 - **Logging Level**: `HttpLoggingInterceptor` is configured in `ServiceGenerator.java`. In production release variants, ensure logging is downgraded to `Level.NONE` or `Level.BASIC` to prevent leaking session tokens or file binary payloads into `logcat`.
-- **Cleartext Traffic**: While `android:usesCleartextTraffic="true"` is enabled for local development (e.g. `http://10.0.2.2:9004`), production builds communicating over public internet should enforce HTTPS TLS 1.3 endpoints.
+- **Cleartext Traffic**: While `android:usesCleartextTraffic="true"` is enabled for local development (e.g. `http://10.0.2.2/`), production builds communicating over public internet should enforce HTTPS TLS 1.3 endpoints.

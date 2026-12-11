@@ -93,7 +93,7 @@ Replaces legacy `SharedPreferences` with transactional, asynchronous Coroutine F
 | **Device Preferences** | `DevicePreferences.kt` | `KEY_DEVICE_UUID` | `String` | Unique hardware registration UUID assigned by `/api/v1/device/register`. |
 | **Device Preferences** | `DevicePreferences.kt` | `KEY_DEVICE_NAME` | `String` | Device model and brand moniker (e.g. `Pixel 7 Pro`). |
 | **Auth Preferences** | `AuthPreferences.kt` | `KEY_SESSION_UUID` | `String` | Active paired session UUID authorized for file/text transfers. |
-| **Auth Preferences** | `AuthPreferences.kt` | `KEY_BACKEND_URL` | `String` | Configured backend server IP or hostname (default: `http://10.0.2.2:9004/`). |
+| **Auth Preferences** | `AuthPreferences.kt` | `KEY_BACKEND_URL` | `String` | Configured backend server IP or hostname (emulator default: `http://10.0.2.2/`). |
 | **Settings Preferences** | `AuthPreferences.kt` | `KEY_BIOMETRIC_ENABLED` | `Boolean` | Flag controlling whether `BiometricLockActivity` gates app launch. |
 
 ---

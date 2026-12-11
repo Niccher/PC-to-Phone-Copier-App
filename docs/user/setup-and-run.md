@@ -9,7 +9,7 @@ This guide details how to build, install, and run the P2P Copier Android App for
 - **Host Machine**: Linux, macOS, or Windows
 - **JDK**: Java 11 or higher (OpenJDK or Android Studio bundled JBR)
 - **Android Device or Emulator**: Android 7.0 (API level 24) or newer
-- **Backend Relay**: Running instance of [P2P Copier WebApp](https://github.com/niccher/P2P_Copier_WebApp) on port 9004
+- **Backend Relay**: Running instance of [P2P Copier WebApp](https://github.com/Niccher/PC-to-Phone-Copier-WebApp) on port 80 (Caddy)
 
 ---
 

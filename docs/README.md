@@ -29,5 +29,5 @@ Welcome to the internal engineering documentation for **P2P Copier App** (Kotlin
 
 | Component | Responsibility | Repository URL | Documentation |
 |---|---|---|---|
-| **Backend Relay** | CodeIgniter 4 Web UI, API & Relay | [P2P Copier WebApp](https://github.com/niccher/P2P_Copier_WebApp) | [docs/](https://github.com/niccher/P2P_Copier_WebApp/tree/main/docs) |
+| **Backend Relay** | CodeIgniter 4 Web UI, API & Relay | [PC-to-Phone-Copier-WebApp](https://github.com/Niccher/PC-to-Phone-Copier-WebApp) | [docs/](https://github.com/Niccher/PC-to-Phone-Copier-WebApp/tree/main/docs) |
 | **Android Client** | Kotlin/Java Android Mobile Client | [P2P_Copier_App](https://github.com/niccher/PC-to-Phone-Copier-App) | [docs/](README.md) |

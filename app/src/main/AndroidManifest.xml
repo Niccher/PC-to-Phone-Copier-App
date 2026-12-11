@@ -4,14 +4,16 @@
 
     <uses-sdk tools:overrideLibrary="com.google.zxing.client.android" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/app_logo"
         android:label="@string/app_name_1"
@@ -25,7 +27,7 @@
             android:theme="@style/Theme.P2P_Copier_NoAction" />
         <activity
             android:name=".activities.Handle_Files"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/Theme.P2P_Copier_NoAction" />
         <activity
             android:name=".activities.Auth_New_Or_Continue"
@@ -58,10 +60,6 @@
             android:screenOrientation="portrait"
             android:stateNotNeeded="true"
             tools:replace="android:screenOrientation" />
-
-        <meta-data
-            android:name="com.google.firebase.ml.vision.DEPENDENCIES"
-            android:value="ocr" />
     </application>
 
 </manifest>

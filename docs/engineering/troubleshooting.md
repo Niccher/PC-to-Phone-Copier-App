@@ -45,5 +45,5 @@ adb devices
 If using USB reverse forwarding:
 ```bash
 adb reverse --remove-all
-adb reverse tcp:9004 tcp:9004
+adb reverse tcp:80 tcp:80
 ```

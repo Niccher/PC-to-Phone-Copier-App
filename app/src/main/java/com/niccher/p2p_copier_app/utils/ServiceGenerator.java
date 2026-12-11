@@ -3,15 +3,10 @@ package com.niccher.p2p_copier_app.utils;
 import android.content.Context;
 import android.os.Build;
 
-import java.io.IOException;
-import java.security.cert.CertificateException;
+import com.niccher.p2p_copier_app.BuildConfig;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSession;
-import javax.net.ssl.SSLSocketFactory;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -35,7 +30,7 @@ public class ServiceGenerator {
                 retrofit = new Retrofit.Builder()
                         .baseUrl(baseUrl)
                         .addConverterFactory(GsonConverterFactory.create())
-                        .client(getUnsafeOkHttpClient(context))
+                        .client(getOkHttpClient(context))
                         .build();
             }
         }
@@ -51,73 +46,47 @@ public class ServiceGenerator {
     }
 
     public static OkHttpClient getUnsafeOkHttpClient() {
-        return getUnsafeOkHttpClient(null);
+        return getOkHttpClient(null);
     }
 
     public static OkHttpClient getUnsafeOkHttpClient(final Context context) {
-        try {
-            final TrustManager[] trustAllCerts = new TrustManager[] {
-                    new X509TrustManager() {
-                        @Override
-                        public void checkClientTrusted(java.security.cert.X509Certificate[] chain, String authType)
-                                throws CertificateException {
-                        }
+        return getOkHttpClient(context);
+    }
 
-                        @Override
-                        public void checkServerTrusted(java.security.cert.X509Certificate[] chain, String authType)
-                                throws CertificateException {
-                        }
+    public static OkHttpClient getOkHttpClient(final Context context) {
+        OkHttpClient.Builder builder = new OkHttpClient.Builder()
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS);
 
-                        @Override
-                        public java.security.cert.X509Certificate[] getAcceptedIssuers() {
-                            return new java.security.cert.X509Certificate[] {};
-                        }
-                    }
-            };
-
-            final SSLContext sslContext = SSLContext.getInstance("SSL");
-            sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
-            final SSLSocketFactory sslSocketFactory = sslContext.getSocketFactory();
-
+        if (BuildConfig.DEBUG) {
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
-
-            OkHttpClient.Builder builder = new OkHttpClient.Builder();
-            builder.sslSocketFactory(sslSocketFactory, (X509TrustManager) trustAllCerts[0]);
+            logging.setLevel(HttpLoggingInterceptor.Level.HEADERS);
             builder.addInterceptor(logging);
+        }
 
-            if (context != null) {
-                builder.addInterceptor(new Interceptor() {
-                    @Override
-                    public Response intercept(Chain chain) throws IOException {
-                        Request original = chain.request();
-                        String uuid = Helpers.get_prefs_dev("dev_uuid", context);
-                        if (uuid == null) uuid = "";
-
-                        Request.Builder reqBuilder = original.newBuilder()
-                                .header("X-Device-UUID", uuid)
-                                .header("X-Device-Brand", String.valueOf(Build.BRAND))
-                                .header("X-Device-Model", String.valueOf(Build.MODEL))
-                                .header("X-Device-OS", "Android " + Build.VERSION.RELEASE)
-                                .header("X-Device-Fingerprint", String.valueOf(Build.FINGERPRINT))
-                                .header("X-App-Version", com.niccher.p2p_copier_app.BuildConfig.APP_VERSION)
-                                .header("X-App-Build", String.valueOf(com.niccher.p2p_copier_app.BuildConfig.APP_VERSION_CODE));
-
-                        return chain.proceed(reqBuilder.build());
-                    }
-                });
-            }
-
-            builder.hostnameVerifier(new HostnameVerifier() {
+        if (context != null) {
+            builder.addInterceptor(new Interceptor() {
                 @Override
-                public boolean verify(String hostname, SSLSession session) {
-                    return true;
+                public Response intercept(Chain chain) throws IOException {
+                    Request original = chain.request();
+                    String uuid = Helpers.get_prefs_dev("dev_uuid", context);
+                    if (uuid == null) uuid = "";
+
+                    Request.Builder reqBuilder = original.newBuilder()
+                            .header("X-Device-UUID", uuid)
+                            .header("X-Device-Brand", String.valueOf(Build.BRAND))
+                            .header("X-Device-Model", String.valueOf(Build.MODEL))
+                            .header("X-Device-OS", "Android " + Build.VERSION.RELEASE)
+                            .header("X-Device-Fingerprint", String.valueOf(Build.FINGERPRINT))
+                            .header("X-App-Version", BuildConfig.APP_VERSION)
+                            .header("X-App-Build", String.valueOf(BuildConfig.APP_VERSION_CODE));
+
+                    return chain.proceed(reqBuilder.build());
                 }
             });
-
-            return builder.build();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
+
+        return builder.build();
     }
 }

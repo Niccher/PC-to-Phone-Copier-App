@@ -32,7 +32,6 @@ abstract class AppDatabase : RoomDatabase() {
                     "p2p_copier_db"
                 )
                     .fallbackToDestructiveMigration()
-                    .allowMainThreadQueries()
                     .build()
                 INSTANCE = instance
                 instance

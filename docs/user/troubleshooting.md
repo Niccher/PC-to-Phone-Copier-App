@@ -10,13 +10,13 @@ Solutions for common runtime issues encountered when testing or operating P2P Co
 
 **Remediation**:
 - **If running in an Emulator**: Do not use `localhost` or `127.0.0.1`. Inside an Android emulator, `127.0.0.1` refers to the emulator itself. Configure the server URL as:
-  `http://10.0.2.2:9004/`
+  `http://10.0.2.2/`
 - **If running on a Physical Phone via USB**: Run this command on your host computer:
   ```bash
-  adb reverse tcp:9004 tcp:9004
+  adb reverse tcp:80 tcp:80
   ```
-  Then configure the app URL to `http://127.0.0.1:9004/`.
-- **If running on Wi-Fi**: Ensure the host PC firewall permits incoming TCP connections on port 9004.
+  Then configure the app URL to `http://127.0.0.1/`.
+- **If running on Wi-Fi**: Ensure the host PC firewall permits incoming TCP connections on port 80.
 
 ---
 

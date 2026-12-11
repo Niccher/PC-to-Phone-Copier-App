@@ -18,9 +18,9 @@ The app dynamically sets its server target directly when scanning the WebApp's p
 
 | Environment | Base URL Setting | Notes |
 |---|---|---|
-| **Android Virtual Device (AVD)** | `http://10.0.2.2:9004/` | `10.0.2.2` routes directly to 127.0.0.1 on the development machine. |
-| **Physical Phone via USB** | `http://127.0.0.1:9004/` | Requires running `adb reverse tcp:9004 tcp:9004` on the host. |
-| **Physical Phone over Wi-Fi** | `http://<Host-LAN-IP>:9004/` | Host PC and Android device must share the same subnet. |
+| **Android Virtual Device (AVD)** | `http://10.0.2.2/` | `10.0.2.2` routes directly to 127.0.0.1:80 on the development machine. |
+| **Physical Phone via USB** | `http://127.0.0.1/` | Requires running `adb reverse tcp:80 tcp:80` on the host. |
+| **Physical Phone over Wi-Fi** | `http://<Host-LAN-IP>/` | Host PC and Android device must share the same subnet (port 80). |
 | **Remote / Cloud Staging** | `https://p2p.example.com/` | Requires standard HTTPS endpoint. |
 
 ---
