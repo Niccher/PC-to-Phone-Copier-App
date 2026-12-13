@@ -12,7 +12,7 @@ import com.niccher.p2p_copier_app.db.entity.TextEntity
 @Database(
     entities = [TextEntity::class, FileEntity::class],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 

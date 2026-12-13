@@ -16,7 +16,7 @@ This guide details how to set up the Android development environment and execute
 
 Create `local.properties` in the repository root (do **not** commit this file):
 ```ini
-sdk.dir=/home/niccher/Android/Sdk
+sdk.dir=/path/to/Android/Sdk
 ```
 
 ---
